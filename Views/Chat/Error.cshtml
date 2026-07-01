@@ -1,0 +1,22 @@
+@model ChatStreamingDemo.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "حدث خطأ";
+}
+
+<div class="chat-container">
+    <header class="chat-header">
+        <h1>⚠️ حدث خطأ غير متوقع</h1>
+        <p class="subtitle">عذراً، حدث خطأ أثناء معالجة طلبك. حاول مرة أخرى.</p>
+    </header>
+
+    @if (Model?.ShowRequestId == true)
+    {
+        <p>
+            <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        </p>
+    }
+
+    <a class="btn btn-primary" href="/Chat/Index" style="text-align:center; text-decoration:none; display:block;">
+        العودة إلى صفحة الدردشة
+    </a>
+</div>

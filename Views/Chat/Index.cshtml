@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "AI Chat Streaming Demo";
+}
+
+<div class="chat-container">
+    <header class="chat-header">
+        <h1>🤖 محاكاة بث ردود الذكاء الاصطناعي (Token Streaming)</h1>
+        <p class="subtitle">ASP.NET Core MVC + Server-Sent Events (SSE)</p>
+    </header>
+
+    <!-- منطقة عرض المحادثة -->
+    <div id="chatBox" class="chat-box" aria-live="polite"></div>
+
+    <!-- شريط التحكم في السرعة -->
+    <div class="speed-control">
+        <label for="speedRange">سرعة البث (بالمللي ثانية بين كل كلمة): <span id="speedValue">150</span> ms</label>
+        <input type="range" id="speedRange" min="30" max="800" step="10" value="150" />
+    </div>
+
+    <!-- منطقة الإدخال -->
+    <div class="input-area">
+        <textarea id="messageInput" placeholder="اكتب رسالتك هنا..." rows="2"></textarea>
+        <div class="buttons-row">
+            <button id="sendBtn" class="btn btn-primary">إرسال ▶</button>
+            <button id="stopBtn" class="btn btn-danger" disabled>إيقاف ⏹</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/chat.js" asp-append-version="true"></script>
+}

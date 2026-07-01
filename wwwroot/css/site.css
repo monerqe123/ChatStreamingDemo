@@ -1,0 +1,141 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+    color: #1f2430;
+}
+
+.chat-container {
+    max-width: 760px;
+    margin: 30px auto;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.chat-header h1 {
+    font-size: 22px;
+    margin: 0 0 4px 0;
+}
+
+.chat-header .subtitle {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.chat-box {
+    min-height: 300px;
+    max-height: 420px;
+    overflow-y: auto;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    padding: 10px 14px;
+    border-radius: 10px;
+    max-width: 85%;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: #2563eb;
+    color: #fff;
+    border-bottom-left-radius: 2px;
+}
+
+.message.ai {
+    align-self: flex-start;
+    background: #eef2ff;
+    color: #1f2430;
+    border-bottom-right-radius: 2px;
+}
+
+.message.ai.streaming::after {
+    content: "▌";
+    animation: blink 1s steps(1) infinite;
+    color: #2563eb;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.speed-control {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.speed-control input[type="range"] {
+    width: 100%;
+}
+
+.input-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+textarea {
+    width: 100%;
+    resize: vertical;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.buttons-row {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: #fff;
+}
+
+.btn:not(:disabled):hover {
+    opacity: 0.85;
+}

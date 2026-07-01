@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ChatStreamingDemo</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    ملاحظة: هذا المشروع لا يحتاج أي مكتبات NuGet إضافية.
+    كل ما نحتاجه (Controllers, Views, IAsyncEnumerable/Streaming) موجود
+    ضمن Microsoft.AspNetCore.App الذي يأتي تلقائياً مع SDK الخاص بـ ASP.NET Core.
+
+    إذا أردت لاحقاً استبدال System.Text.Json بـ Newtonsoft.Json (مثلاً
+    للتعامل مع كائنات JSON معقدة أو DateTime بصيغ مختلفة) يمكنك إضافة:
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.0" />
+    </ItemGroup>
+
+    ثم في Program.cs:
+    builder.Services.AddControllersWithViews().AddNewtonsoftJson();
+  -->
+
+</Project>
